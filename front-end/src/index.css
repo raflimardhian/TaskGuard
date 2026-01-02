@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    /* Pastikan warna teks default berubah saat .dark aktif */
+    @apply bg-white text-slate-900 transition-colors duration-300;
+    @apply dark:bg-slate-950 dark:text-slate-100;
+  }
+}
+* {
+  @apply transition-colors duration-200;
+}
