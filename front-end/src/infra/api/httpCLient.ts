@@ -21,6 +21,7 @@ export const httpClient = {
       method: 'GET',
       headers: this.getHeaders(),
       credentials: 'include', 
+      cache: 'no-store'
     });
   },
 

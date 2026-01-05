@@ -4,14 +4,14 @@ const checkData = require('../middleware/CheckData')
 const createSchema = require('../validation/validation.schema')
 
 
-module.exports = function createUserRoutes({ userController, authMiddleware, admin}) {
+module.exports = function createUserRoutes({ userController, authMiddleware, checkRole}) {
     const router = express.Router();
 
-    router.get('/', authMiddleware,admin(['admin']), userController.getUsers);
-    router.post('/', authMiddleware,admin(['admin']), userController.createUser);
+    router.get('/', authMiddleware,checkRole(['admin','superadmin']), userController.getUsers);
+    router.post('/', authMiddleware, userController.createUser);
     router.get('/:id',  userController.getUserById);
-    router.put('/:id', authMiddleware,admin(['admin']), userController.updateUser);
-    router.delete('/:id', authMiddleware,admin(['admin']), userController.deleteUser);
+    router.put('/:id', authMiddleware,checkRole(['admin', 'superadmin']), userController.updateUser);
+    router.delete('/:id', authMiddleware,checkRole(['admin', 'superadmin']), userController.deleteUser);
 
 
     router.use((err, req, res, next) => {

@@ -27,14 +27,38 @@ function createAuthService({ userRepo, security }) {
             throw new Error("Wrong Password");
         }
 
-        const token = security.generateToken({
+        const token = {
             id: user.id,
             username: user.username,
             role: user.role || "user", 
-        });
+        };
 
-        return { token, user: { id: user.id, username: user.username } };
+        const accessToken = security.generateAccessToken(token)
+        const refreshToken = security.generateRefreshToken(token)
+
+        return { accessToken, refreshToken, user: { id: user.id, username: user.username } };
         },
+
+        async refreshToken(oldRefreshToken) {
+        const decoded = security.verifyToken(oldRefreshToken);
+        if (!decoded) {
+            throw new Error('Invalid Refresh Token');
+        }
+
+        // In a real app, check DB for token reuse/revocation here.
+        // For demo, just issue new pair properly.
+        
+        const payload = { 
+            id: decoded.id, 
+            username: decoded.username, 
+            role: decoded.role 
+        };
+
+        const accessToken = security.generateAccessToken(payload);
+        const refreshToken = security.generateRefreshToken(payload);
+
+        return { accessToken, refreshToken };
+        }
     };
 }
 

@@ -17,7 +17,7 @@ const taskRouter = require('./src/routes/task.routes')
 const AuthRoutes = require('./src/routes/auth.routes')
 const usersRoutes = require('./src/routes/user.routes');
 const createAuthMiddleware = require('./src/middleware/authentication');
-const admin = require('./src/middleware/authorization')
+const checkRole = require('./src/middleware/authorization')
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -47,9 +47,9 @@ app.use(cors({
     credentials: true
 }))
 
-app.use('/users', usersRoutes({userController,authMiddleware,admin}));
+app.use('/users', usersRoutes({userController,authMiddleware,checkRole}));
 app.use('/auth', AuthRoutes({authController}))
-app.use('/task', taskRouter({taskController,authMiddleware,admin}))
+app.use('/task', taskRouter({taskController,authMiddleware,checkRole}))
 
 app.listen(port, () => {
 });

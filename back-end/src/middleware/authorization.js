@@ -1,4 +1,4 @@
-const admin = (allowedRoles) => {
+const checkROle = (allowedRoles) => {
     return (req, res, next) => {
         if (!req.user) {
             return res.status(401).json({ 
@@ -12,10 +12,10 @@ const admin = (allowedRoles) => {
         } else {
             res.status(403).json({ 
                 success: false, 
-                message: `Forbidden: Anda bukan ${allowedRoles}` 
+                message: `Forbidden: Anda tidak diizinkan` 
             });
         }
     };
 };
 
-module.exports = admin;
+module.exports = checkROle;

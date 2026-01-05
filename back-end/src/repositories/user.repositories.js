@@ -14,11 +14,10 @@ function createUserRepository({ db }) {
                     id: Number(id),
                 },
                 include: {
-                    tickets: { 
+                    tasks: { 
                         select: {
                             id: true,
                             title: true,
-                            status:true,
                             description:true
                         }
                     }
@@ -41,7 +40,8 @@ function createUserRepository({ db }) {
             const newUser = await db.user.create({
                 data:{
                     username: user.username,
-                    password: user.password                }   
+                    password: user.password
+                }   
             })
             
             return newUser;
