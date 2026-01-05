@@ -8,6 +8,7 @@ function createAuthRoutes({ authController }) {
 
     router.post('/register', checkData(registerSchema), authController.register);
     router.post('/login', checkData(loginSchema), authController.login);
+    router.post('/refresh', authController.refresh);
     router.post('/logout', authController.logout);
 
 

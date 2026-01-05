@@ -16,9 +16,14 @@ function createSecurity() {
             return await bcrypt.compare(password, hash);
         },
 
-        generateToken(payload, expiresIn = '1h') {
+        generateAccessToken(payload) {
         // TODO 2.3: Generate a JWT token
-            return jwt.sign(payload, SECRET_KEY, { expiresIn });
+            return jwt.sign(payload, SECRET_KEY, { expiresIn:'1m' });
+        },
+
+        generateRefreshToken(payload) {
+        // TODO 3.1: Generate Refresh Token
+            return jwt.sign(payload, SECRET_KEY, { expiresIn: '7d' });
         },
 
         verifyToken(token) {
